@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>TM_FER3ONS</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#0a1628;color:#fff;min-height:100vh}
+.page{display:none;padding:1rem;padding-bottom:90px}
+.page.active{display:block}
+
+/* Landing */
+.landing{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:2rem 1rem}
+.logo-main{width:100px;height:100px;background:linear-gradient(135deg,#FFD700,#DAA520);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:900;color:#000;margin-bottom:1rem;box-shadow:0 0 30px rgba(255,215,0,0.3)}
+.landing h1{color:#FFD700;font-size:2rem;margin-bottom:.3rem}
+.landing .subtitle{color:#a0a0aa;font-size:1rem;margin-bottom:2rem}
+.card{background:linear-gradient(145deg,#0f1e3a,#162544);border:1px solid #1a3a5c;border-radius:15px;padding:1.5rem;margin:.8rem 0;width:100%;max-width:400px;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-3px);border-color:#FFD700;box-shadow:0 5px 20px rgba(255,215,0,0.15)}
+.card:active{transform:translateY(0)}
+.card h3{color:#FFD700;margin:0;font-size:1.2rem}
+.card p{color:#a0a0aa;margin:.5rem 0 0;font-size:.9rem}
+
+/* Buttons */
+.btn{background:linear-gradient(135deg,#FFD700,#DAA520);color:#000;border:none;padding:1rem 1.5rem;border-radius:12px;font-weight:700;cursor:pointer;width:100%;max-width:400px;margin-top:1rem;font-size:1rem;display:block;transition:all 0.2s;box-shadow:0 4px 15px rgba(255,215,0,0.2);touch-action:manipulation}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,215,0,0.4)}
+.btn:active{transform:translateY(0) scale(0.98)}
+.btn-secondary{background:linear-gradient(145deg,#1a3a5c,#0f1e3a);color:#fff;border:1px solid #2a5a8c}
+.btn-secondary:hover{background:#2a5a8c;box-shadow:0 4px 15px rgba(42,90,140,0.4)}
+.btn-support{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff}
+.btn-support:hover{background:#20b358;box-shadow:0 4px 15px rgba(37,211,102,0.4)}
+
+/* Inputs with labels */
+.input-group{width:100%;max-width:400px;margin:.8rem auto;text-align:right}
+.input-label{display:block;color:#FFD700;font-weight:700;font-size:1rem;margin-bottom:.5rem}
+.input-label .en{color:#a0a0aa;font-weight:400;font-size:.85rem}
+input,select{width:100%;padding:1rem 1.2rem;background:#0f1e3a;border:2px solid #1a3a5c;border-radius:12px;color:#fff;font-size:1rem;text-align:right;transition:all 0.2s}
+input:focus,select:focus{outline:none;border-color:#FFD700;box-shadow:0 0 15px rgba(255,215,0,0.2);background:#141f35}
+input::placeholder{color:#5a6a8a;font-size:.95rem}
+select{color:#a0a0aa;cursor:pointer}
+select option{background:#0f1e3a;color:#fff}
+
+/* Two columns */
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:400px;margin:0 auto}
+
+/* Navigation */
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0f1e3a;display:flex;justify-content:space-around;padding:.5rem;border-top:1px solid #1a3a5c;z-index:100}
+.nav button{background:none;border:none;color:#a0a0aa;cursor:pointer;font-size:1.3rem;padding:.8rem 1.5rem;border-radius:10px;transition:all 0.2s;position:relative;touch-action:manipulation}
+.nav button:hover{color:#FFD700;background:rgba(255,215,0,0.1)}
+.nav button:active{transform:scale(0.9)}
+.nav button.active{color:#FFD700;background:rgba(255,215,0,0.15)}
+.nav button.active::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:20px;height:3px;background:#FFD700;border-radius:2px}
+
+/* Header */
+header{background:#0f1e3a;padding:1rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;border-bottom:1px solid #1a3a5c;z-index:100}
+.header-title{font-weight:700;color:#FFD700;font-size:1.1rem}
+.header-btn{background:none;border:none;color:#fff;cursor:pointer;font-size:1.2rem;padding:.5rem;border-radius:8px;transition:all 0.2s;touch-action:manipulation}
+.header-btn:hover{background:rgba(255,255,255,0.1);color:#FFD700}
+.header-btn:active{transform:scale(0.9)}
+.header-btn-danger{background:none;border:none;color:#ff4444;cursor:pointer;font-size:1rem;padding:.5rem 1rem;border-radius:8px;transition:all 0.2s;font-weight:700;touch-action:manipulation}
+.header-btn-danger:hover{background:rgba(255,68,68,0.1);color:#ff6666}
+.header-btn-danger:active{transform:scale(0.9)}
+
+/* Items */
+.item{background:linear-gradient(145deg,#0f1e3a,#162544);padding:1rem;border-radius:12px;margin-bottom:.8rem;border:1px solid #1a3a5c;text-align:right;max-width:400px;margin-left:auto;margin-right:auto;transition:all 0.2s}
+.item:hover{border-color:#FFD700}
+.car-img{width:100%;height:180px;object-fit:cover;border-radius:8px;margin-bottom:.5rem}
+
+/* Modal */
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);display:none;align-items:center;justify-content:center;z-index:2000;padding:1rem}
+.modal.show{display:flex}
+.modal-box{background:linear-gradient(145deg,#0f1e3a,#162544);border:1px solid #1a3a5c;border-radius:15px;width:100%;max-width:350px;padding:1.5rem;max-height:85vh;overflow-y:auto}
+
+/* Support */
+.support-btn{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;border:none;padding:1rem;border-radius:12px;font-weight:700;cursor:pointer;text-decoration:none;display:block;text-align:center;margin:.5rem 0;font-size:1.1rem;transition:all 0.2s}
+.support-btn:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(37,211,102,0.3)}
+
+/* Terms */
+.terms-box{background:#0a1628;border:1px solid #1a3a5c;border-radius:12px;padding:1.2rem;margin:1rem 0;max-width:400px;text-align:right;max-height:300px;overflow-y:auto}
+.terms-box h3{color:#FFD700;margin-bottom:1rem;text-align:center}
+.terms-box p{color:#a0a0aa;margin-bottom:.5rem;line-height:1.6}
+.terms-box .rule{color:#FFD700;font-weight:700;margin-top:1rem}
+
+/* Checkbox */
+.checkbox-container{display:flex;align-items:center;gap:.8rem;margin:1.2rem 0;justify-content:center;max-width:400px;margin-left:auto;margin-right:auto}
+.checkbox-container input{width:22px;height:22px;cursor:pointer;accent-color:#FFD700}
+.checkbox-container label{color:#a0a0aa;cursor:pointer;font-size:.95rem}
+.checkbox-container label a{color:#FFD700;text-decoration:none;font-weight:700}
+
+/* Stats cards */
+.stat-card{background:linear-gradient(145deg,#0f1e3a,#162544);padding:1.2rem;border-radius:12px;border:1px solid #1a3a5c;text-align:center}
+.stat-num{font-size:2.2rem;font-weight:900;color:#FFD700}
+.stat-label{color:#a0a0aa;font-size:.85rem;margin-top:.3rem}
+
+/* Add button */
+.add-btn{background:none;border:none;color:#FFD700;font-size:1.8rem;cursor:pointer;padding:.5rem 1rem;border-radius:10px;transition:all 0.2s;touch-action:manipulation}
+.add-btn:hover{background:rgba(255,215,0,0.1);transform:scale(1.1)}
+.add-btn:active{transform:scale(0.9)}
+
+/* Profile Avatar */
+.profile-avatar-section{text-align:center;margin:1.5rem 0;position:relative}
+.profile-avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #FFD700;box-shadow:0 0 25px rgba(255,215,0,0.3);background:#0f1e3a;margin:0 auto;display:block}
+.profile-avatar-edit{position:absolute;bottom:0;left:50%;transform:translateX(20px);width:36px;height:36px;background:#FFD700;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid #0a1628;font-size:1rem;box-shadow:0 2px 10px rgba(0,0,0,0.3);cursor:pointer}
+.profile-avatar-hint{color:#a0a0aa;font-size:.85rem;margin-top:.8rem}
+</style>
+</head>
+<body>
+
+<!-- Landing -->
+<div id="landing" class="landing">
+  <div class="logo-main">TM</div>
+  <h1>⚔️ TM_FER3ONS ⚔️</h1>
+  <p class="subtitle">فريق كار باركينج الاحترافي</p>
+
+  <div class="card" onclick="show('member-login')">
+    <h3>👤 الأعضاء</h3>
+    <p>تسجيل دخول • المتجر • التجمعات</p>
+  </div>
+  <div class="card" onclick="show('admin-login')">
+    <h3>🛡️ الأدمن</h3>
+    <p>لوحة تحكم المشرفين</p>
+  </div>
+  <div class="card" onclick="show('owner-login')">
+    <h3>👑 المالك</h3>
+    <p>الإحصائيات والتحكم الكامل</p>
+  </div>
+
+  <button type="button" class="btn btn-support" onclick="openSupport()">📞 الدعم الفني</button>
+</div>
+
+<!-- Member Login -->
+<div id="member-login" class="page">
+  <div class="landing">
+    <div class="logo-main" style="width:80px;height:80px;font-size:2rem">TM</div>
+    <h2 style="color:#FFD700;margin-bottom:1.5rem">تسجيل دخول</h2>
+
+    <div class="input-group">
+      <label class="input-label">الإيميل <span class="en">/ Email</span></label>
+      <input id="m-email" placeholder="example@gmail.com">
+    </div>
+    <div class="input-group">
+      <label class="input-label">كلمة المرور <span class="en">/ Password</span></label>
+      <input id="m-pass" type="password" placeholder="••••••">
+    </div>
+
+    <button type="button" class="btn" onclick="loginMember()">دخول</button>
+    <button type="button" class="btn btn-secondary" onclick="show('member-register')">إنشاء حساب جديد</button>
+    <button type="button" class="btn btn-secondary" onclick="home()">رجوع</button>
+    <button type="button" class="btn btn-support" onclick="openSupport()">📞 الدعم الفني</button>
+  </div>
+</div>
+
+<!-- Member Register -->
+<div id="member-register" class="page">
+  <div class="landing">
+    <div class="logo-main" style="width:80px;height:80px;font-size:2rem">TM</div>
+    <h2 style="color:#FFD700;margin-bottom:.5rem">إنشاء حساب جديد</h2>
+    <p style="color:#a0a0aa;font-size:.9rem;margin-bottom:1rem">Sign Up</p>
+
+    <!-- Username -->
+    <div class="input-group">
+      <label class="input-label">الاسم المستعار <span class="en">/ Username</span></label>
+      <input id="r-name" placeholder="اكتب اسمك بدون FR.">
+      <p style="color:#5a6a8a;font-size:.8rem;margin-top:.3rem;text-align:right">هيضاف تلقائي FR. بعد اسمك</p>
+    </div>
+
+    <!-- Email -->
+    <div class="input-group">
+      <label class="input-label">الإيميل <span class="en">/ Email</span></label>
+      <input id="r-email" type="email" placeholder="example@gmail.com">
+    </div>
+
+    <!-- Password -->
+    <div class="input-group">
+      <label class="input-label">كلمة المرور <span class="en">/ Password</span></label>
+      <input id="r-pass" type="password" placeholder="حروف على الأقل 6">
+    </div>
+
+    <!-- Phone -->
+    <div class="input-group">
+      <label class="input-label">رقم الهاتف <span class="en">/ Number</span></label>
+      <input id="r-phone" type="tel" placeholder="+20123456789">
+    </div>
+
+    <!-- ID + Rank -->
+    <div class="row2">
+      <div class="input-group">
+        <label class="input-label">الرابتك <span class="en">/ Rank</span></label>
+        <select id="r-rank">
+          <option value="noob">مبتدئ (Noob)</option>
+          <option value="pro">محترف (Pro)</option>
+          <option value="legend">أسطورة (Legend)</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label class="input-label">الأيدي <span class="en">/ ID</span></label>
+        <input id="r-game" placeholder="12345">
+      </div>
+    </div>
+
+    <!-- Game ID -->
+    <div class="input-group">
+      <label class="input-label">ID اللعبة <span class="en">/ Game ID</span></label>
+      <input id="r-gameid" placeholder="أدخل ID اللعبة">
+    </div>
+
+    <!-- Terms -->
+    <div class="checkbox-container">
+      <input type="checkbox" id="terms-check">
+      <label for="terms-check">أوافق على <a href="#" onclick="showTerms(); return false;">الشروط والقوانين</a></label>
+    </div>
+
+    <button type="button" class="btn" onclick="register()">تسجيل</button>
+    <button type="button" class="btn btn-secondary" onclick="show('member-login')">عندي حساب</button>
+    <button type="button" class="btn btn-secondary" onclick="home()">رجوع</button>
+  </div>
+</div>
+
+<!-- Terms Page -->
+<div id="terms-page" class="page">
+  <div class="landing">
+    <div class="logo-main" style="width:80px;height:80px;font-size:2rem">TM</div>
+    <h2 style="color:#FFD700;margin-bottom:1rem">📜 الشروط والقوانين</h2>
+
+    <div class="terms-box">
+      <h3>⚔️ أهلاً بيك في عالم TM_FER3ONS ⚔️</h3>
+      <p>إحنا الفراعنة، والقوة عنواننا. لو ناوي تشاركنا، دي شروط الانضمام:</p>
+      <p class="rule">1- تكون متابعنا في كل حتة (منصاتنا) 🌐</p>
+      <p class="rule">2- حسابك في اللعبة يكون متوثق 🪪</p>
+      <p class="rule">3- سنك ميقلش عن 10 سنين 😇</p>
+      <p class="rule">4- معاك إثبات لكل ده 📝</p>
+      <p class="rule" style="color:#ff4444">🚫 قوانين الجروب (مفيش هزار):</p>
+      <p>الاحترام أساسنا؛ يعني ممنوع (التنمر، الشتايم، سب الأديان، الكلام أو الاستيكرات 🔞، وطلب الإشراف). اللي بيكسر القوانين ملوش مكان وسطنا.</p>
+      <p style="color:#FFD700;margin-top:1rem">نورونا يا أبطال.. روقوا على حالكم! 🔥⚔️</p>
+    </div>
+
+    <button type="button" class="btn btn-secondary" onclick="backToRegister()">رجوع للتسجيل</button>
+  </div>
+</div>
+
+<!-- Member Home -->
+<div id="member-home" class="page">
+  <header><div class="header-title">🏠 الرئيسية</div><button type="button" class="header-btn" onclick="home()">🔙</button></header>
+  <div style="padding:1rem">
+    <div class="row2" style="margin-bottom:1rem">
+      <div class="stat-card"><div class="stat-num" id="count-cars">0</div><div class="stat-label">سياراتي</div></div>
+      <div class="stat-card"><div class="stat-num" id="count-meetups">0</div><div class="stat-label">تجمعات</div></div>
+    </div>
+    <h3 style="color:#FFD700;text-align:right;max-width:400px;margin:1rem auto">📅 التجمعات</h3>
+    <div id="list-meetups"></div>
+    <button type="button" class="btn btn-support" onclick="openSupport()" style="margin-top:1rem">📞 الدعم الفني</button>
+  </div>
+  <div class="nav">
+    <button type="button" class="active" onclick="show('member-home')">🏠</button>
+    <button type="button" onclick="show('member-store')">🚗</button>
+    <button type="button" onclick="show('member-profile')">👤</button>
+  </div>
+</div>
+
+<!-- Member Store -->
+<div id="member-store" class="page">
+  <header><div class="header-title">🚗 المتجر</div><button type="button" class="add-btn" onclick="addCar()">+</button></header>
+  <div style="padding:1rem" id="list-store"></div>
+  <button type="button" class="btn btn-support" onclick="openSupport()">📞 الدعم الفني</button>
+  <div class="nav">
+    <button type="button" onclick="show('member-home')">🏠</button>
+    <button type="button" class="active" onclick="show('member-store')">🚗</button>
+    <button type="button" onclick="show('member-profile')">👤</button>
+  </div>
+</div>
+
+<!-- Member Profile - with avatar upload -->
+<div id="member-profile" class="page">
+  <header><div class="header-title">👤 حسابي</div><button type="button" class="header-btn-danger" onclick="logout()">خروج</button></header>
+  <div style="padding:1rem;text-align:center">
+
+    <!-- Avatar Section -->
+    <div class="profile-avatar-section">
+      <img id="profile-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%230f1e3a'/%3E%3Ctext x='60' y='70' font-size='50' text-anchor='middle' fill='%235a6a8a'%3E👤%3C/text%3E%3C/svg%3E" class="profile-avatar" alt="Avatar">
+      <div class="profile-avatar-edit" onclick="openAvatarPicker()">📷</div>
+    </div>
+    <p class="profile-avatar-hint" id="avatar-hint">اضغط على الكاميرا عشان تضيف صورة</p>
+
+    <h3 id="p-name" style="margin-top:1rem;font-size:1.3rem">-</h3>
+    <p id="p-email" style="color:#a0a0aa">-</p>
+    <div class="item" style="text-align:center;margin-top:1rem">
+      <p style="color:#a0a0aa;font-size:.9rem">ID اللعبة</p>
+      <p id="p-game" style="font-weight:900;color:#FFD700;font-size:1.2rem">-</p>
+    </div>
+    <button type="button" class="btn btn-support" onclick="openSupport()">📞 الدعم الفني</button>
+  </div>
+  <div class="nav">
+    <button type="button" onclick="show('member-home')">🏠</button>
+    <button type="button" onclick="show('member-store')">🚗</button>
+    <button type="button" class="active" onclick="show('member-profile')">👤</button>
+  </div>
+</div>
+
+<!-- Avatar Picker Modal -->
+<div class="modal" id="avatar-modal">
+  <div class="modal-box">
+    <h3 style="color:#FFD700;text-align:center;margin-bottom:1rem">📷 اختيار صورة البروفايل</h3>
+    <p style="color:#a0a0aa;text-align:center;margin-bottom:1rem">اختر صورة من معرض الصور</p>
+    <input type="file" id="avatar-file" accept="image/*" style="display:none" onchange="handleAvatarFile(event)">
+    <button type="button" class="btn" onclick="document.getElementById('avatar-file').click()">📂 فتح المعرض</button>
+    <button type="button" class="btn btn-secondary" onclick="closeAvatarModal()" style="margin-top:.5rem">إلغاء</button>
+  </div>
+</div>
+
+<!-- Admin Login -->
+<div id="admin-login" class="page">
+  <div class="landing">
+    <div class="logo-main" style="width:80px;height:80px;font-size:2rem">TM</div>
+    <h2 style="color:#FFD700;margin-bottom:1.5rem">🛡️ الأدمن</h2>
+    <div class="input-group">
+      <label class="input-label">اسم المستخدم <span class="en">/ Username</span></label>
+      <input id="a-user" placeholder="admin">
+    </div>
+    <div class="input-group">
+      <label class="input-label">كلمة المرور <span class="en">/ Password</span></label>
+      <input id="a-pass" type="password" placeholder="••••••">
+    </div>
+    <button type="button" class="btn" onclick="loginAdmin()">دخول</button>
+    <button type="button" class="btn btn-secondary" onclick="home()">رجوع</button>
+    <button type="button" class="btn btn-support" onclick="openSupport()">📞 الدعم الفني</button>
+  </div>
+</div>
+
+<!-- Admin Dashboard -->
+<div id="admin-dash" class="page">
+  <header><div class="header-title">🛡️ لوحة التحكم</div><button type="button" class="header-btn" onclick="home()">🔙</button></header>
+  <div style="padding:1rem">
+    <div class="row2" style="margin-bottom:1rem">
+      <div class="stat-card"><div class="stat-num" id="admin-members">0</div><div class="stat-label">أعضاء</div></div>
+      <div class="stat-card"><div class="stat-num" id="admin-pending">0</div><div class="stat-label">معلق</div></div>
+    </div>
+    <h3 style="color:#FFD700;text-align:right;max-width:400px;margin:1rem auto">⏳ معلق</h3>
+    <div id="admin-pending-list"></div>
+    <h3 style="color:#FFD700;text-align:right;max-width:400px;margin:1rem auto">📅 تجمعات</h3>
+    <button type="button" class="btn" onclick="addMeetup()" style="margin-bottom:1rem">+ تجمع جديد</button>
+    <div id="admin-meetups"></div>
+    <button type="button" class="btn btn-support" onclick="openSupport()">📞 الدعم الفني</button>
+  </div>
+</div>
+
+<!-- Owner Login -->
+<div id="owner-login" class="page">
+  <div class="landing">
+    <div class="logo-main" style="width:80px;height:80px;font-size:2rem">TM</div>
+    <h2 style="color:#FFD700;margin-bottom:1.5rem">👑 المالك</h2>
+    <div class="input-group">
+      <label class="input-label">اسم المستخدم <span class="en">/ Username</span></label>
+      <input id="o-user" placeholder="owner">
+    </div>
+    <div class="input-group">
+      <label class="input-label">كلمة المرور <span class="en">/ Password</span></label>
+      <input id="o-pass" type="password" placeholder="••••••">
+    </div>
+    <button type="button" class="btn" onclick="loginOwner()">دخول</button>
+    <button type="button" class="btn btn-secondary" onclick="home()">رجوع</button>
+    <button type="button" class="btn btn-support" onclick="openSupport()">📞 الدعم الفني</button>
+  </div>
+</div>
+
+<!-- Owner Dashboard -->
+<div id="owner-dash" class="page">
+  <header><div class="header-title">👑 لوحة المالك</div><button type="button" class="header-btn" onclick="home()">🔙</button></header>
+  <div style="padding:1rem">
+    <div class="row2" style="margin-bottom:1rem">
+      <div class="stat-card"><div class="stat-num" id="owner-members">0</div><div class="stat-label">أعضاء</div></div>
+      <div class="stat-card"><div class="stat-num" id="owner-cars">0</div><div class="stat-label">عربيات</div></div>
+    </div>
+    <div class="row2" style="margin-bottom:1rem">
+      <div class="stat-card"><div class="stat-num" id="owner-meetups">0</div><div class="stat-label">تجمعات</div></div>
+      <div class="stat-card"><div class="stat-num">1</div><div class="stat-label">أدمن</div></div>
+    </div>
+    <h3 style="color:#FFD700;text-align:right;max-width:400px;margin:1rem auto">📊 نظرة عامة</h3>
+    <div class="item" style="max-width:400px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:.5rem"><span style="color:#a0a0aa">معلق:</span><span style="color:#FFD700;font-weight:700" id="owner-pending">0</span></div>
+      <div style="display:flex;justify-content:space-between"><span style="color:#a0a0aa">تجمعات:</span><span style="color:#FFD700;font-weight:700" id="owner-total-meetups">0</span></div>
+    </div>
+    <button type="button" class="btn btn-support" onclick="openSupport()" style="margin-top:1rem">📞 الدعم الفني</button>
+  </div>
+</div>
+
+<!-- Support Modal -->
+<div class="modal" id="support-modal">
+  <div class="modal-box">
+    <h3 style="color:#FFD700;text-align:center;margin-bottom:1rem">📞 الدعم الفني</h3>
+    <p style="color:#a0a0aa;text-align:center;margin-bottom:1rem">اختر رقم للتواصل</p>
+    <a href="https://wa.me/+201205619991" class="support-btn">📞 دعم 1: 01205619991</a>
+    <a href="https://wa.me/+201009981896" class="support-btn">📞 دعم 2: 01009981896</a>
+    <button type="button" class="btn btn-secondary" onclick="closeSupport()" style="margin-top:1rem">إغلاق</button>
+  </div>
+</div>
+
+<script>
+// Data
+var members = [{id:1,name:'FR.أحمد',email:'a@test.com',phone:'01012345678',game:'123456',pass:'123',avatar:null,rank:'pro'}];
+var cars = [
+  {id:1,name:'Lamborghini',owner:'FR.أحمد',price:500000,status:'approved',img:'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=400'},
+  {id:2,name:'Bugatti',owner:'FR.محمد',price:800000,status:'pending',img:'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=400'}
+];
+var meetups = [{date:'2026-06-10',time:'20:00',server:'S1',car:'Lamborghini'}];
+var current = null;
+
+// Avatar Modal Functions
+function openAvatarPicker(){
+  document.getElementById('avatar-modal').classList.add('show');
+}
+
+function closeAvatarModal(){
+  document.getElementById('avatar-modal').classList.remove('show');
+}
+
+function handleAvatarFile(event){
+  var file = event.target.files[0];
+  if(!file) return;
+
+  if(!file.type.startsWith('image/')){
+    alert('من فضلك اختار صورة بس!');
+    event.target.value = '';
+    return;
+  }
+
+  var reader = new FileReader();
+  reader.onload = function(e){
+    if(current){
+      current.avatar = e.target.result;
+    }
+    document.getElementById('profile-avatar').src = e.target.result;
+    document.getElementById('avatar-hint').textContent = 'تم تحديث الصورة ✓';
+    document.getElementById('avatar-hint').style.color = '#00ff88';
+    closeAvatarModal();
+  };
+  reader.onerror = function(){
+    alert('حدث خطأ في قراءة الصورة، جرب تاني!');
+  };
+  reader.readAsDataURL(file);
+  event.target.value = '';
+}
+
+// Navigation
+function show(id){
+  document.getElementById('landing').style.display = 'none';
+  var pages = document.querySelectorAll('.page');
+  for(var i=0; i<pages.length; i++){
+    pages[i].classList.remove('active');
+  }
+  document.getElementById(id).classList.add('active');
+  if(id == 'member-home') loadHome();
+  if(id == 'member-store') loadStore();
+  if(id == 'member-profile') loadProfile();
+  if(id == 'admin-dash') loadAdmin();
+  if(id == 'owner-dash') loadOwner();
+}
+
+function home(){
+  var pages = document.querySelectorAll('.page');
+  for(var i=0; i<pages.length; i++){
+    pages[i].classList.remove('active');
+  }
+  document.getElementById('landing').style.display = 'flex';
+  current = null;
+}
+
+function showTerms(){
+  show('terms-page');
+}
+
+function backToRegister(){
+  show('member-register');
+}
+
+// Member functions
+function register(){
+  var name = document.getElementById('r-name').value;
+  var email = document.getElementById('r-email').value;
+  var phone = document.getElementById('r-phone').value;
+  var game = document.getElementById('r-game').value;
+  var pass = document.getElementById('r-pass').value;
+  var rank = document.getElementById('r-rank').value;
+  var termsChecked = document.getElementById('terms-check').checked;
+
+  if(!name || !email || !phone || !game || !pass){
+    alert('املأ كل الحقول!');
+    return;
+  }
+
+  if(!termsChecked){
+    alert('لازم توافق على الشروط والقوانين الأول!');
+    return;
+  }
+
+  var fullName = name.startsWith('FR.') ? name : 'FR.' + name;
+
+  members.push({
+    id: Date.now(),
+    name: fullName,
+    email: email,
+    phone: phone,
+    game: game,
+    pass: pass,
+    avatar: null,
+    rank: rank
+  });
+
+  alert('تم التسجيل! أهلاً بيك في كتيبة الفراعنة ⚔️');
+
+  show('member-login');
+}
+
+function loginMember(){
+  var email = document.getElementById('m-email').value;
+  var pass = document.getElementById('m-pass').value;
+  for(var i=0; i<members.length; i++){
+    if((members[i].email == email || members[i].phone == email) && members[i].pass == pass){
+      current = members[i];
+      show('member-home');
+      return;
+    }
+  }
+  alert('بيانات غلط!');
+}
+
+function logout(){
+  current = null;
+  home();
+}
+
+function loadHome(){
+  var myCars = 0;
+  for(var i=0; i<cars.length; i++){
+    if(cars[i].owner == current.name && cars[i].status == 'approved') myCars++;
+  }
+  document.getElementById('count-cars').textContent = myCars;
+  document.getElementById('count-meetups').textContent = meetups.length;
+
+  var html = '';
+  for(var i=0; i<meetups.length; i++){
+    html += '<div class="item"><div style="color:#FFD700;font-weight:700">📅 ' + meetups[i].date + ' - ' + meetups[i].time + '</div><div style="color:#a0a0aa;font-size:.9rem">🎮 ' + meetups[i].server + ' | 🚗 ' + meetups[i].car + '</div></div>';
+  }
+  document.getElementById('list-meetups').innerHTML = html || '<div style="color:#a0a0aa;text-align:center">لا توجد تجمعات</div>';
+}
+
+function loadStore(){
+  var html = '';
+  for(var i=0; i<cars.length; i++){
+    if(cars[i].status == 'approved'){
+      html += '<div class="item"><img src="' + cars[i].img + '" class="car-img" onerror="this.style.display=\'none\'" alt="' + cars[i].name + '"><div style="color:#FFD700;font-weight:700">🚗 ' + cars[i].name + '</div><div style="color:#a0a0aa">👤 ' + cars[i].owner + '</div><div style="color:#00ff88;font-weight:900">' + cars[i].price.toLocaleString() + '$</div></div>';
+    }
+  }
+  document.getElementById('list-store').innerHTML = html || '<div style="color:#a0a0aa;text-align:center">المتجر فارغ</div>';
+}
+
+function loadProfile(){
+  if(!current) return;
+  document.getElementById('p-name').textContent = current.name;
+  document.getElementById('p-email').textContent = current.email;
+  document.getElementById('p-game').textContent = current.game;
+
+  // Load avatar if exists
+  if(current.avatar){
+    document.getElementById('profile-avatar').src = current.avatar;
+    document.getElementById('avatar-hint').textContent = 'تم تحديث الصورة ✓';
+    document.getElementById('avatar-hint').style.color = '#00ff88';
+  } else {
+    document.getElementById('profile-avatar').src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%230f1e3a'/%3E%3Ctext x='60' y='70' font-size='50' text-anchor='middle' fill='%235a6a8a'%3E👤%3C/text%3E%3C/svg%3E";
+    document.getElementById('avatar-hint').textContent = 'اضغط على الكاميرا عشان تضيف صورة';
+    document.getElementById('avatar-hint').style.color = '#a0a0aa';
+  }
+}
+
+function addCar(){
+  var name = prompt('اسم العربية:');
+  var price = prompt('السعر:');
+  if(name && price){
+    cars.push({id:Date.now(),name:name,owner:current.name,price:parseInt(price),status:'pending',img:'https://via.placeholder.com/400x200/FFD700/000?text=TM'});
+    alert('تمت الإضافة بانتظار الموافقة!');
+    loadStore();
+  }
+}
+
+// Admin functions
+function loginAdmin(){
+  var user = document.getElementById('a-user').value;
+  var pass = document.getElementById('a-pass').value;
+  if(user == 'admin' && pass == 'TmFer3ons2024!'){
+    show('admin-dash');
+  } else {
+    alert('بيانات غلط!');
+  }
+}
+
+function loadAdmin(){
+  document.getElementById('admin-members').textContent = members.length;
+  var pending = 0;
+  for(var i=0; i<cars.length; i++) if(cars[i].status == 'pending') pending++;
+  document.getElementById('admin-pending').textContent = pending;
+
+  var html = '';
+  for(var i=0; i<cars.length; i++){
+    if(cars[i].status == 'pending'){
+      html += '<div class="item"><img src="' + cars[i].img + '" class="car-img" onerror="this.style.display=\'none\'" alt="' + cars[i].name + '"><div style="color:#FFD700">🚗 ' + cars[i].name + '</div><div style="color:#a0a0aa">👤 ' + cars[i].owner + '</div><div style="color:#FFD700">' + cars[i].price + '$</div><div style="display:flex;gap:.5rem;margin-top:.5rem"><button type="button" onclick="approve(' + cars[i].id + ')" style="background:#00ff88;color:#000;border:none;padding:.5rem 1rem;border-radius:5px;cursor:pointer;font-weight:700;transition:transform 0.2s">✅ موافقة</button><button type="button" onclick="reject(' + cars[i].id + ')" style="background:#ff4444;color:#fff;border:none;padding:.5rem 1rem;border-radius:5px;cursor:pointer;font-weight:700;transition:transform 0.2s">❌ رفض</button></div></div>';
+    }
+  }
+  document.getElementById('admin-pending-list').innerHTML = html || '<div style="color:#a0a0aa;text-align:center">لا يوجد</div>';
+
+  var mh = '';
+  for(var i=0; i<meetups.length; i++){
+    mh += '<div class="item"><div style="color:#FFD700">📅 ' + meetups[i].date + ' ' + meetups[i].time + '</div><div style="color:#a0a0aa;font-size:.85rem">🎮 ' + meetups[i].server + ' | 🚗 ' + meetups[i].car + '</div></div>';
+  }
+  document.getElementById('admin-meetups').innerHTML = mh;
+}
+
+function approve(id){
+  for(var i=0; i<cars.length; i++){
+    if(cars[i].id == id){cars[i].status = 'approved'; break;}
+  }
+  loadAdmin();
+}
+
+function reject(id){
+  for(var i=0; i<cars.length; i++){
+    if(cars[i].id == id){cars[i].status = 'rejected'; break;}
+  }
+  loadAdmin();
+}
+
+function addMeetup(){
+  var date = prompt('التاريخ:');
+  var time = prompt('الوقت:');
+  var server = prompt('السيرفر:');
+  var car = prompt('نوع العربيه:');
+  if(date && time){
+    meetups.push({date:date,time:time,server:server,car:car});
+    loadAdmin();
+  }
+}
+
+// Owner functions
+function loginOwner(){
+  var user = document.getElementById('o-user').value;
+  var pass = document.getElementById('o-pass').value;
+  if(user == 'owner' && pass == 'OwnerTm2024!'){
+    show('owner-dash');
+  } else {
+    alert('بيانات غلط!');
+  }
+}
+
+function loadOwner(){
+  document.getElementById('owner-members').textContent = members.length;
+  document.getElementById('owner-cars').textContent = cars.length;
+  document.getElementById('owner-meetups').textContent = meetups.length;
+  var pending = 0;
+  for(var i=0; i<cars.length; i++) if(cars[i].status == 'pending') pending++;
+  document.getElementById('owner-pending').textContent = pending;
+  document.getElementById('owner-total-meetups').textContent = meetups.length;
+}
+
+// Support modal
+function openSupport(){
+  document.getElementById('support-modal').classList.add('show');
+}
+
+function closeSupport(){
+  document.getElementById('support-modal').classList.remove('show');
+}
+
+document.getElementById('support-modal').addEventListener('click', function(e){
+  if(e.target === this) closeSupport();
+});
+
+document.getElementById('avatar-modal').addEventListener('click', function(e){
+  if(e.target === this) closeAvatarModal();
+});
+</script>
+</body>
+</html>
